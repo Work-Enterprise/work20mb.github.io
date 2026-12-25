@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+
+const sections = [
+  { icon: '🧭', title: 'Обзор системы', text: 'Общая архитектура, принципы и логика работы всей системы.' },
+  { icon: '🗂️', title: 'PARA', text: 'Организация информации: проекты, сферы, ресурсы и архив.' },
+  { icon: '✅', title: 'GTD', text: 'Управление задачами: сбор, обработка, планирование и выполнение.' },
+  { icon: '🎛️', title: 'Dashboard управления', text: 'Панель контроля: ключевые показатели, статусы и приоритеты.' },
+  { icon: '🏢', title: 'Отделы и команды', text: 'Структура отделов, роли команд и распределение ответственности.' },
+  { icon: '📐', title: 'Эталон правил', text: 'Стандарты, регламенты и правила, по которым работает система.' },
+  { icon: '🤖', title: 'AI и BrandKit', text: 'AI-инструменты, автоматизация и фирменный стиль материалов.' },
+  { icon: '❓', title: 'FAQ', text: 'Частые вопросы и быстрые ответы по работе с системой.' },
+];
+---
+
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Инструкции — система Mykhailo</title>
+    <meta name="description" content="Инструкции по системе Mykhailo: PARA, GTD, Dashboard управления, отделы и команды, AI и BrandKit." />
+  </head>
+  <body class="bg-bg font-sans text-ink leading-relaxed">
+    <header class="sticky top-0 z-10 border-b border-white/10 bg-bg/70 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
+        <div class="font-extrabold tracking-wide">Система <span class="text-accent">Mykhailo</span></div>
+        <a class="rounded-full bg-gradient-to-br from-accent to-accent2 px-5 py-3 font-bold text-[#08111f] shadow-lg shadow-accent/20 transition hover:-translate-y-0.5" href="https://work20mb.gitbook.io/knowledge-base/">Открыть GitBook</a>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-5">
+      <section class="py-20 text-center sm:py-24">
+        <span class="hero-anim inline-block rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-muted">📚 База знаний и инструкции</span>
+        <h1 class="hero-anim mx-auto mt-6 text-5xl font-extrabold leading-tight sm:text-6xl">
+          Инструкции —<br />
+          <span class="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">система Mykhailo</span>
+        </h1>
+        <p class="hero-anim mx-auto mt-5 max-w-2xl text-lg text-muted sm:text-xl">
+          Единая система организации знаний, задач и управления: от структуры PARA и методологии GTD до отделов, команд и AI-инструментов.
+        </p>
+        <div class="hero-anim mt-8 flex flex-wrap justify-center gap-3">
+          <a class="rounded-full bg-gradient-to-br from-accent to-accent2 px-5 py-3 font-bold text-[#08111f] shadow-lg shadow-accent/20 transition hover:-translate-y-0.5" href="https://work20mb.gitbook.io/knowledge-base/">Перейти к инструкциям →</a>
+          <a class="rounded-full border border-white/10 px-5 py-3 font-bold transition hover:-translate-y-0.5" href="#sections">Смотреть разделы</a>
+        </div>
+      </section>
+
+      <section id="sections" class="py-10">
+        <h2 class="text-3xl font-extrabold sm:text-4xl">Разделы системы</h2>
+        <p class="mb-7 mt-2 text-muted">Каждый раздел подробно описан в базе знаний GitBook.</p>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {sections.map((section) => (
+            <article class="card rounded-3xl border border-white/10 bg-gradient-to-b from-panel2 to-panel p-6 transition hover:-translate-y-1 hover:border-accent/50">
+              <div class="mb-3 text-3xl">{section.icon}</div>
+              <h3 class="mb-2 text-lg font-bold">{section.title}</h3>
+              <p class="text-sm text-muted">{section.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="mb-20 mt-8 rounded-3xl border border-accent/40 bg-gradient-to-br from-accent/10 to-accent2/10 px-7 py-10 text-center">
+        <h2 class="text-3xl font-extrabold sm:text-4xl">Полные инструкции — в GitBook</h2>
+        <p class="mb-7 mt-2 text-muted">Актуальная база знаний со всеми разделами, правилами и примерами.</p>
+        <a class="inline-block rounded-full bg-gradient-to-br from-accent to-accent2 px-5 py-3 font-bold text-[#08111f] shadow-lg shadow-accent/20 transition hover:-translate-y-0.5" href="https://work20mb.gitbook.io/knowledge-base/">work20mb.gitbook.io/knowledge-base</a>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10 py-8 pb-10 text-center text-sm text-muted">
+      Инструкции — система Mykhailo · PARA · GTD · AI
+    </footer>
+
+    <script>
+      import { gsap } from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Анимация hero-блока при загрузке
+      gsap.from('.hero-anim', {
+        opacity: 0,
+        y: 32,
+        duration: 0.9,
+        stagger: 0.12,
+        ease: 'power3.out',
+      });
+
+      // Анимация карточек при прокрутке
+      gsap.from('.card', {
+        opacity: 0,
+        y: 40,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#sections',
+          start: 'top 80%',
+        },
+      });
+    </script>
+  </body>
+</html>
